@@ -1,8 +1,8 @@
 # Verification Results
 
-Run on 2026-08-22 (Australia/Brisbane).
+Updated on 2026-12-01 (Australia/Brisbane), based on the current CI workflow.
 
-- `npm run release:check` - pass on Node.js 18, 20, and 22 in CI
+- `npm run release:check` - CI matrix covers Node.js 18, 20, 22, and 24; consult the workflow run for pass/fail results
 - `npm run check` - pass: static package checks completed
 - `npm test` - pass: 20 tests passed
 - `npm run build` - pass: build verification completed
