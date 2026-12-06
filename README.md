@@ -9,6 +9,9 @@ npm ci
 npm run smoke
 ```
 
+See the [CLI and API reference](docs/API.md) for the complete option list,
+input contract, schema export, and Node API details.
+
 Run the CLI directly:
 
 ```bash
@@ -83,7 +86,3 @@ dry-run tarball.
 
 See [SECURITY.md](SECURITY.md) for supported versions and vulnerability
 reporting guidance. Use synthetic interview notes in bug reports and fixtures.
-
-### Export the output schema
-
-Run `node bin/interview-brief.js --schema` to print the versioned JSON Schema Draft 2020-12 contract. This is an opt-in standalone export; default CLI output is unchanged.

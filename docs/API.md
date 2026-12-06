@@ -45,3 +45,20 @@ entirely: heading-like lines and other content inside them are not collected,
 while section content before and after a fence remains in its original section.
 
 The API is deterministic and reads local files only. Callers own review and any external sharing of generated output.
+
+## CLI reference
+
+The executable is `node bin/interview-brief.js` (or `interview-brief` after
+installation). It accepts one input path and these options:
+
+- `--format markdown|json` selects output format; it may appear before or after
+the input path, at most once. The default is `markdown`.
+- `--schema` by itself prints the versioned JSON Schema Draft 2020-12 contract
+and exits successfully. It cannot be combined with an input path or another
+option. This standalone export does not change default CLI output.
+
+There is no `--help` option: invalid options, including `--help`, print an error
+and the usage synopsis. Input files must be readable regular files; `.json`
+inputs follow the object and field rules described above, and other inputs are
+parsed as Markdown. Expected input errors produce concise diagnostics and a
+nonzero exit status without a Node stack trace.
