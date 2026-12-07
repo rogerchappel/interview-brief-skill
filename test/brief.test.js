@@ -23,6 +23,13 @@ test('creates grounded interview brief from markdown', () => {
   assert.equal(brief.assumptions.length, 0);
 });
 
+test('BOM-prefixed markdown parses identically to the same input without a BOM', () => {
+  const plain = loadInterviewInput('fixtures/sample-interview.md');
+  const bom = loadInterviewInput('fixtures/bom-interview.md');
+
+  assert.deepEqual({ ...bom, source: plain.source }, plain);
+});
+
 test('renders markdown questions and risks', () => {
   const markdown = renderMarkdown(createBrief('fixtures/sample-interview.json'));
   assert.match(markdown, /## Questions To Ask/);
