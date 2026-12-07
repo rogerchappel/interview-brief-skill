@@ -59,6 +59,8 @@ function normalizeJson(data, path) {
 }
 
 function normalizeMarkdown(raw, path) {
+  // A UTF-8 BOM is a file signature, not part of the first Markdown heading.
+  raw = raw.replace(/^\uFEFF/, '');
   const items = { role: [], company: [], candidate: [], meeting: [] };
   let current = null;
   let wrappingListItem = false;
