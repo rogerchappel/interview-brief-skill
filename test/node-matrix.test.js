@@ -17,4 +17,6 @@ test('CI Node.js matrix covers the package engine minimum without a pinned curre
   assert.ok(versions.includes(Number(minimum)), `matrix includes package minimum ${minimum}`);
   assert.equal(Math.min(...versions), Number(minimum), 'matrix minimum matches package minimum');
   assert.deepEqual(versions, [...new Set(versions)], 'matrix contains no duplicates');
+  const currentMajor = Number(process.versions.node.split('.')[0]);
+  assert.ok(!versions.includes(currentMajor), `matrix does not pin current Node.js major ${currentMajor}`);
 });
